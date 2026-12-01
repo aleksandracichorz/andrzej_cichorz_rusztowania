@@ -1,0 +1,735 @@
+/* ==========================================================================
+    ZMIENNE
+   ========================================================================== */
+
+:root {
+    --color-main-background: #F6F1F0;
+    --color-main-color: #F6D846;
+    --color-second-color: #262E61;
+    --color-third-color: #191B36;    
+    --color-main-text: #191A22;
+    --color-second-text: hsla(235, 14%, 15%, 0.80);
+    --color-bright-background: #FFFFFF;
+    --color-opacity-bright-background: #ffffffb0;
+}
+
+.h1-mobile{
+    font-family: "Barlow Condensed", sans-serif;
+    color: var(--color-main-text);
+    font-size: 44px;
+    font-weight: 500;
+    line-height: 100%;
+    letter-spacing: -0.01em;
+}
+
+.h2-mobile{
+    font-family: "Barlow Condensed", sans-serif;
+    color: var(--color-main-text);
+    font-size: 34px;
+    font-weight: 500;
+    line-height: 110%;
+    letter-spacing: 0.01em;
+}
+
+.h3-mobile{
+    font-family: "Barlow Condensed", sans-serif;
+    color: var(--color-main-text);
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 120%;
+    letter-spacing: 0.02em;
+}
+
+.button-mobile{
+    font-family: "Barlow Condensed", sans-serif;
+    color: var(--color-main-text);
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 120%;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    text-align: center;
+}
+
+.body-mobile{
+    font-family: 'Inter', sans-serif;
+    color: var(--color-main-text);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 140%;
+    letter-spacing: 0;
+}
+
+.caption-mobile{
+    font-family: 'Inter', sans-serif;
+    color: var(--color-main-text);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 140%;
+    letter-spacing: 0;
+}
+
+.overline-mobile{
+    font-family: 'Inter', sans-serif;
+    color: var(--color-main-text);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 150%;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+}
+
+.white-opacity {
+    color: var(--color-opacity-bright-background);
+}
+
+.second-text {
+    color: var(--color-second-text);
+}
+
+/* ==========================================================================
+    ZMIENNE BUTTON
+   ========================================================================== */
+
+.button-main {
+    display: inline-block;
+    background-color: var(--color-main-color);
+    color: var(--color-main-text);
+    padding: 8px 24px;
+    border-radius: 16px;
+    box-shadow: 0 3px 5px rgba(0, 0, 0, 0.2);
+}
+
+.button-dark {
+    display: flex;                              /* ikona i numer obok siebie */
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    background-color: var(--color-second-color);
+    color: var(--color-bright-background);      /* ustawia kolor ikony (currentColor) */
+    padding: 12px 24px;
+    border-radius: 16px;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.25);
+    text-decoration: none;                      /* usuwa podkreslenie linku */
+}
+
+.button-dark .h2-mobile {
+    color: var(--color-bright-background);      /* numer bialy zamiast domyslnego ciemnego */
+}
+
+/* ==========================================================================
+    UKŁAD
+   ========================================================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--color-bright-background);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+/* ==========================================================================
+    HERO
+   ========================================================================== */
+
+.hero {
+    position: relative;
+    background-image: url(zdj/hero-photo.png);
+    background-size: cover;
+    background-position: center;
+    padding: 24px 20px;
+    min-height: 330px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+.logo,
+.menu-btn {
+    filter: drop-shadow(0 0 5px rgba(0, 0, 0, 1));
+}
+
+.logo,
+.hero-content .h1-mobile,
+.hero-content .overline-mobile {
+    text-shadow: 0 0 5px rgba(0, 0, 0, 1);
+}
+
+.hero-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-block: 24px;
+}
+.menu-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.hero-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.hero-content .h1-mobile {
+    color: #FFFFFF;
+    margin-bottom: 16px;
+}
+
+.hero-content .overline-mobile {
+    color: var(--color-opacity-bright-background);
+    margin-bottom: 24px;
+}
+
+.hero-content .button-main {
+    display: block;
+    width: 100%;
+}
+
+/* STATYSTYKI */
+.stats {
+    display: flex;
+    background: var(--color-third-color);
+    padding: 16px 12px;
+    margin-top: 8px;
+    width: 100%;
+}
+
+.stat {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+    color: #FFFFFF;
+    position: relative;
+}
+
+.stat + .stat::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 4px;
+    bottom: 4px;
+    border-left: 2px dashed var(--color-opacity-bright-background);
+}
+
+.stat .h2-mobile {
+    display: block;
+    height: 40px;
+    line-height: 40px;
+    color: #FFFFFF;
+}
+
+.stat sup {
+    font-size: 0.5em;
+    line-height: 0;
+    vertical-align: 0.9em;
+}
+
+.stat .caption-mobile {
+    color: var(--color-opacity-bright-background);
+}
+
+/* ==========================================================================
+    USLUGI
+   ========================================================================== */
+
+.services {
+    background: var(--color-main-background);
+    padding: 32px 20px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    text-align: center;
+}
+
+.card {
+    background: var(--color-bright-background);
+    border-radius: 16px;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+    text-align: left;
+}
+
+.card-head {
+    background: var(--color-second-color);
+    color: var(--color-main-color);
+    padding: 16px 20px;
+}
+
+.card-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.card-title {
+    color: var(--color-second-color);
+}
+
+.pill {
+    align-self: flex-start;
+    background: var(--color-second-color);
+    color: var(--color-main-color);
+    padding: 4px 16px;
+    border-radius: 99px;
+}
+
+.services .button-main {
+    display: block;
+}
+
+/* ==========================================================================
+    CENNIK
+   ========================================================================== */
+
+.pricing {
+    background: var(--color-bright-background);
+    padding: 32px 20px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    text-align: center;
+}
+
+.price-box-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.pricing-title {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.price-box {
+    background: var(--color-third-color);
+    border-radius: 16px;
+    padding: 8px 20px;
+    text-align: left;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.25);
+}
+
+.price-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    color: #FFFFFF;
+}
+
+.price-row div{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.price-row + .price-row {
+    border-top: 2px dashed var(--color-opacity-bright-background);
+}
+
+.price-row .h3-mobile{
+    color: #FFFFFF;
+}
+
+.price-row .caption-mobile {
+    color: var(--color-opacity-bright-background);
+}
+
+.price {
+    color: var(--color-main-color);
+    white-space: nowrap;
+}
+
+.price sub {
+    font-size: 11px;
+    color: var(--color-opacity-bright-background);
+    vertical-align: baseline;
+}
+
+.badge {
+    display: inline-block;
+    background: var(--color-main-color);
+    padding: 2px 12px;
+    border-radius: 99px;
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+.price-note {
+    color: var(--color-second-text);
+}
+
+.transport {
+    background: var(--color-main-background);
+    text-align: left;
+}
+
+.transport .h3-mobile {
+    color: var(--color-second-color);
+}
+
+.pricing .button-main {
+    display: block;
+}
+
+/* ==========================================================================
+    REALIZACJE
+   ========================================================================== */
+
+.projects {
+    background: var(--color-third-color);
+    padding: 48px 20px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    text-align: center;
+}
+
+.projects-title {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.projects .h1-mobile {
+    color: #FFFFFF;
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr)); 
+    gap: 8px;
+}
+
+.project-card {
+    background: var(--color-bright-background);
+    border-radius: 16px;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 1);
+    overflow: hidden;           
+    text-align: left;
+}
+
+.project-card img {
+    display: block;              
+    width: 112%;
+    aspect-ratio: 3 / 4;      
+    object-fit: cover;      
+}
+
+.project-card-text {
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+/* ==========================================================================
+    JAK WYNAJĄĆ
+   ========================================================================== */
+
+.how {
+    background: var(--color-main-background);
+    padding: 48px 20px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    text-align: center;
+}
+
+.how-title {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.how-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.step {
+    position: relative;       
+    display: flex;                    
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.step-number {
+    flex-shrink: 0;                  
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;        
+    background: var(--color-main-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.step .card {
+    aspect-ratio: 5 / 3;                         
+    width: 100%;          
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;         
+}
+
+.step:not(:last-child)::before {   
+    content: "";
+    position: absolute;
+    left: 29px;                     
+    top: 60px;                       
+    bottom: -16px;                   
+    border-left: 2px dashed var(--color-second-text);
+}
+
+/* ==========================================================================
+    FAQ
+   ========================================================================== */
+
+.faq {
+    background: var(--color-bright-background);
+    padding: 48px 20px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    text-align: center;
+}
+
+.faq-title {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    text-align: left;
+}
+
+.faq-item {
+    background: rgba(38, 46, 97, 0.1);      
+    border-radius: 16px;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.15);
+    transition: background-color 0.3s;
+}
+
+.faq-item.open {
+    background: var(--color-main-background); 
+}
+
+.faq-question {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 16px 16px 20px;
+    background: none;                       
+    border: none;
+    cursor: pointer;
+    text-align: left;
+}
+
+.faq-question .h3-mobile {
+    color: var(--color-second-color);
+}
+
+.faq-icon {
+    flex-shrink: 0;                        
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--color-bright-background);
+    color: var(--color-second-color);         
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: transform 0.3s, background-color 0.3s;
+}
+
+.faq-item.open .faq-icon {
+    transform: rotate(45deg);                  
+    background: rgba(38, 46, 97, 0.1);
+}
+
+.faq-answer {
+    display: grid;
+    grid-template-rows: 0fr;                   
+    transition: grid-template-rows 0.3s ease;   
+}
+
+.faq-item.open .faq-answer {
+    grid-template-rows: 1fr;
+}
+
+.faq-answer > div {
+    overflow: hidden;    
+}
+
+.faq-answer p {
+    padding: 0 20px 20px;
+}
+
+/* ==========================================================================
+    O MNIE
+   ========================================================================== */
+
+.about {
+    background: var(--color-main-background);
+    padding: 48px 20px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    text-align: center;
+}
+
+.about-title {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.about-photo {
+    display: block;                             /* usuwa szczeline pod zdjeciem */
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;                          /* zdjecie wypelnia kadr bez znieksztalcen */
+    object-position: center top;                /* przy przycinaniu zostaje gora, czyli glowa */
+    border-radius: 16px;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+}
+
+.about-text {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* ==========================================================================
+    KONTAKT
+   ========================================================================== */
+
+.contact {
+    background: var(--color-bright-background);
+    padding: 48px 20px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.contact-title {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    text-align: center;
+}
+
+.contact-list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding-top: 32px;
+    border-top: 2px dashed var(--color-second-text);  
+}
+
+.contact-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.contact-row .h3-mobile {
+    color: var(--color-second-color);
+}
+
+/* ==========================================================================
+    STOPKA
+   ========================================================================== */
+
+.footer {
+    background: var(--color-third-color);
+    padding: 48px 20px 56px;                      /* duzy dol: miejsce na sticky pasek, zeby nie zaslonil © */
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.footer .h3-mobile,
+.footer .body-mobile,
+.footer .caption-mobile {
+    color: #FFFFFF;                               /* klasy fontow maja ciemny kolor, na granacie trzeba bialy */
+}
+
+.footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    text-align: center;
+    align-items: center;
+}
+
+.footer-list {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding-block: 32px;
+    border-top: 2px dashed var(--color-opacity-bright-background);      /* przerywane linie gora i dol, jak w projekcie */
+    border-bottom: 2px dashed var(--color-opacity-bright-background);
+}
+
+.footer-row {
+    display: flex;
+    flex-wrap: wrap;                              /* dlugi adres przechodzi do nastepnej linii zamiast uciekac poza ekran */
+    align-items: baseline;                        /* etykieta i wartosc na jednej linii tekstu */
+    gap: 4px 8px;
+}
+
+.footer-copy {
+    text-align: center;
+}
+
+/* ==========================================================================
+    STICKY PASEK
+   ========================================================================== */
+
+.sticky-bar {
+    position: fixed;                              /* przyklejony do ekranu, nie do strony */
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    padding: 8px 20px;
+    background: var(--color-main-color);
+    box-shadow: 0 -3px 10px rgba(0, 0, 0, 0.2);   /* cien ku gorze, oddziela pasek od tresci */
+    z-index: 50;                                  /* nad cala strona (menu ma wiecej, wiec je nie zaslania) */
+    transform: translateY(100%);                  /* schowany: przesuniety o swoja wysokosc pod ekran */
+    transition: transform 0.3s ease;              /* plynny wjazd */
+}
+
+.sticky-bar.visible {
+    transform: translateY(0);                     /* pokazany */
+}
