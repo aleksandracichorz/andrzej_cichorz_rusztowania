@@ -733,3 +733,104 @@ body {
 .sticky-bar.visible {
     transform: translateY(0);                     /* pokazany */
 }
+
+
+/* ==========================================================================
+    MENU
+   ========================================================================== */
+
+html { scroll-behavior: smooth; }
+body.menu-open { overflow: hidden; }
+
+.menu-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 100;
+}
+.menu-overlay.open { opacity: 1; pointer-events: auto; }
+
+.menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 60%;
+    max-width: 320px;
+    background: var(--color-main-background);
+    padding: 24px 20px;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    z-index: 101;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+    overflow-y: auto;
+}
+.menu.open { transform: translateX(0); }
+
+.menu-close {
+    display: block;
+    margin: 24px 0 0 auto;
+    background: none;
+    border: none;
+    color: var(--color-second-color);
+    cursor: pointer;
+}
+
+.menu-list { list-style: none; }
+.menu-list li { padding: 20px 0; }
+.menu-list li:not(:last-child) { border-bottom: 2px dashed var(--color-second-color); }
+.menu-list a { color: var(--color-second-color); text-decoration: none; display: block; }
+
+/* ==========================================================================
+    ANIMQCJE
+   ========================================================================== */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+    transition-delay: var(--delay, 0s);
+}
+
+.faq-item.reveal { transition: opacity 0.7s ease, transform 0.7s ease, background-color 0.3s; }
+
+.reveal.visible {
+    opacity: 1;
+    transform: none;
+}
+
+.hero-content > * {
+    opacity: 0;
+    transform: translateY(24px);
+    animation: wejscie 0.8s ease forwards;
+}
+.hero-content > :nth-child(1) { animation-delay: 0.2s; }
+.hero-content > :nth-child(2) { animation-delay: 0.4s; }
+.hero-content > :nth-child(3) { animation-delay: 0.6s; }
+
+@keyframes wejscie {
+    to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal, .hero-content > * {
+        opacity: 1;
+        transform: none;
+        transition: none;
+        animation: none;
+    }
+}
+
+@keyframes menuWejscie {
+    from { opacity: 0; transform: translateX(-24px); }
+    to   { opacity: 1; transform: none; }
+}
+
+.menu.open .menu-close,
+.menu.open .menu-list li {
+    animation: menuWejscie 0.5s ease both;
+    animation-delay: calc(0.2s + var(--i, 0) * 0.08s);
+}
