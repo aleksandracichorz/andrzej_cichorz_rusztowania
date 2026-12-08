@@ -190,10 +190,6 @@ body {
     margin-bottom: 24px;
 }
 
-.hero-content .button-main {
-    display: block;
-    width: 100%;
-}
 
 /* STATYSTYKI */
 .stats {
@@ -834,3 +830,5 @@ body.menu-open { overflow: hidden; }
     animation: menuWejscie 0.5s ease both;
     animation-delay: calc(0.2s + var(--i, 0) * 0.08s);
 }
+
+.top-nav, .top-call { display: none; }
