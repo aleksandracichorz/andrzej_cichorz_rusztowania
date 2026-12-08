@@ -1,4 +1,44 @@
 /* ==========================================================================
+    ZMIENNE
+   ========================================================================== */
+
+
+.h1-mobile {
+    font-size: 54px;
+    line-height: 110%;      /* "Auto" z Figmy, patrz uwaga */
+}
+
+.h2-mobile {
+    font-size: 40px;
+    line-height: 110%;
+}
+
+.h3-mobile {
+    font-size: 28px;
+    line-height: 120%;
+}
+
+.button-mobile {
+    font-size: 20px;
+    line-height: 120%;
+}
+
+.body-mobile {
+    font-size: 18px;
+    line-height: 120%;
+}
+
+.caption-mobile {
+    font-size: 16px;
+    line-height: 120%;
+}
+
+.overline-mobile {
+    font-size: 13px;
+    line-height: 120%;
+}
+
+/* ==========================================================================
     ZMIENNE BUTTON
    ========================================================================== */
 
@@ -10,16 +50,27 @@
     padding: 12px 32px;
     border-radius: 16px;
     box-shadow: 0 3px 5px rgba(0, 0, 0, 0.2);
-
+     transition: background-color 0.4s ease, transform 0.4s ease, box-shadow 0.4s ease;
 }
+
+.button-main:hover {
+    background-color: #ddc341;
+}
+
+.button-main:active {
+    background-color: #c4ac35;
+}
+
 /* ==========================================================================
-    DESKTOP
+    HERO
    ========================================================================== */
+   
     .menu-btn, .sticky-bar { display: none; }
 
     .hero {
         padding: 24px 80px 112px 80px;
         gap: 0;
+        background-image: url(zdj/desktop-hero.png);
     }
 
     .hero-top {
@@ -42,12 +93,6 @@
 
     .top-nav a:hover { color: var(--color-opacity-bright-background); }
 
-    .top-call {
-        display: inline-block;
-        padding: 8px 20px;
-        border-radius: 12px;
-        white-space: nowrap;
-    }
 
     .hero-content {
         margin-top: 64px;
@@ -70,7 +115,248 @@
     .stat {
         flex-direction: row;
         justify-content: center;
-        align-items: center;
+        align-items: end;
         gap: 8px;
     }
 
+    .stat br {
+        display: none;
+    }
+
+/* ==========================================================================
+    USŁUGI
+   ========================================================================== */
+
+.services {
+    padding: 64px 80px;
+    flex-direction: column;
+    align-items: center;
+    gap: 64px;
+}
+
+.services-title {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.services-cards {
+    display: flex;
+    flex-direction: row;
+    gap: 32px;
+    width: 100%;
+    align-items: stretch;
+}
+
+.services-cards .card {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.services .button-main {
+    display: flex;
+    width: fit-content;
+}
+/* ==========================================================================
+    CENNIK
+   ========================================================================== */
+
+.pricing {
+    padding: 64px 80px;
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    gap: 64px;
+}
+
+.pricing-title {
+    gap: 8px;
+    display: flex;
+    flex-direction: column;
+}
+
+
+.price-box-wrapper {
+    width: 100%;
+}
+
+.price-box {
+    display: flex;
+    padding: 8px 40px;
+}
+
+.price-row {
+    flex: 1;
+    padding: 24px 0;
+}
+
+.price-row + .price-row {
+    border-top: none;
+    border-left: 2px dashed var(--color-opacity-bright-background);
+    margin-left: 32px;
+    padding-left: 32px;
+}
+
+.price-note {
+    text-align: center;
+    padding-top: 16px;
+}
+
+.transport {
+    width: 100%;
+    max-width: 560px;
+    margin-inline: auto;
+}
+
+.pricing .button-main {
+    margin-inline: auto;
+}
+
+/* ===== REALIZACJE (desktop) ===== */
+.projects {
+    padding: 64px 80px;
+    gap: 64px;
+}
+
+.projects-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 32px;
+}
+
+.project-card-text {
+    padding-block: 16px;
+}
+
+/* ===== JAK WYNAJĄĆ ===== */
+.how {
+    padding: 64px 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 64px;
+}
+
+.how-steps {
+    flex-direction: row;
+    align-items: stretch;
+    gap: 16px;
+}
+
+.step {
+    flex: 1 1 0;
+    min-width: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.step:not(:last-child)::before {
+    display: block;
+    content: "";
+    position: absolute;
+    top: 30px;                       /* środek kółka (60px / 2) */
+    left: 60px;                      /* start za kółkiem */
+    right: calc(-16px - 0px);        /* sięga do następnego kroku */
+    bottom: auto;
+    height: 0;
+    border-left: none;
+    border-top: 2px dashed var(--color-second-text);
+    z-index: 0;
+}
+
+.step-number {
+    position: relative;
+    z-index: 1;                 
+    width: 70px;
+    height: 70px;
+}
+
+.step .card {
+    aspect-ratio: auto;     /* wysokość wg treści */
+    flex: 1;
+    width: 100%;
+    padding: 24px;
+}
+
+/* ===== FAQ ===== */
+
+.faq {
+    padding: 64px 80px;
+    gap: 64px;
+    display: flex;
+    flex-direction: column;
+}
+
+.faq-title {
+    gap: 8px;
+    display: flex;
+    flex-direction: column;
+}
+
+.faq-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+    align-items: stretch;     /* otwarta odpowiedź nie rozciąga sąsiadów */
+}
+
+/* ===== O MNIE ===== */
+.about {
+    padding: 64px 80px;
+    gap: 64px;
+}
+
+.about-text {
+    max-width: 800px;
+    margin-inline: auto;
+}
+
+/* ===== KONTAKT ===== */
+.contact {
+    padding: 64px 80px;
+    gap: 64px;
+    align-items: center;
+}
+
+.contact-title {
+    width: 100%;
+}
+
+.contact .button-dark {
+    width: fit-content;
+}
+
+.contact-list {
+    width: 100%;
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: center;
+    padding-top: 64px;
+}
+
+.contact-row {
+    flex: 1;
+    align-items: center;
+}
+
+/* ===== STOPKA ===== */
+.footer {
+    padding: 64px 80px 48px;
+    gap: 64px;
+}
+
+.footer-list {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding-block: 64px;
+}
+
+.footer-row {
+    flex-wrap: nowrap;
+    justify-content: center;
+    gap: 8px;
+}
+
+.footer-brand {
+    gap: 32px;
+}

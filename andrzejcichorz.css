@@ -10,7 +10,7 @@
     --color-main-text: #191A22;
     --color-second-text: hsla(235, 14%, 15%, 0.80);
     --color-bright-background: #FFFFFF;
-    --color-opacity-bright-background: #ffffffb0;
+    --color-opacity-bright-background: #ffffffc4;
 }
 
 .h1-mobile{
@@ -246,7 +246,7 @@ body {
     width: 100%;
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 32px;
     text-align: center;
 }
 
@@ -480,8 +480,14 @@ body {
     align-items: center;
 }
 
+.services-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
 .step .card {
-    aspect-ratio: 5 / 3;                         
+    aspect-ratio: auto;                         
     width: 100%;          
     display: flex;
     flex-direction: column;
@@ -818,6 +824,7 @@ body.menu-open { overflow: hidden; }
         transition: none;
         animation: none;
     }
+    .top-nav a, .top-call, .logo { opacity: 1; transform: none; animation: none; }
 }
 
 @keyframes menuWejscie {
@@ -832,3 +839,36 @@ body.menu-open { overflow: hidden; }
 }
 
 .top-nav, .top-call { display: none; }
+
+.top-nav a,
+.top-call {
+    opacity: 0;
+    transform: translateY(-12px);
+    animation: menuTop 0.6s ease forwards;
+}
+
+.top-nav a:nth-child(1) { animation-delay: 0.1s; }
+.top-nav a:nth-child(2) { animation-delay: 0.18s; }
+.top-nav a:nth-child(3) { animation-delay: 0.26s; }
+.top-nav a:nth-child(4) { animation-delay: 0.34s; }
+.top-nav a:nth-child(5) { animation-delay: 0.42s; }
+.top-call { animation-delay: 0.5s; }
+
+@keyframes menuTop {
+    to { opacity: 1; transform: none; }
+}
+
+.logo {
+    opacity: 0;
+    transform: translateY(-12px);
+    animation: menuTop 0.6s ease forwards;
+}
+
+.stat {
+    opacity: 0;
+    transform: translateY(16px);
+    animation: wejscie 0.7s ease forwards;
+}
+.stat:nth-child(1) { animation-delay: 0.7s; }
+.stat:nth-child(2) { animation-delay: 0.85s; }
+.stat:nth-child(3) { animation-delay: 1s; }

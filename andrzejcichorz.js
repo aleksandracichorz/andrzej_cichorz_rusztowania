@@ -34,9 +34,9 @@ overlay.addEventListener('click', () => przelaczMenu(false));
 menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => przelaczMenu(false)));
 document.addEventListener('keydown', e => { if (e.key === 'Escape') przelaczMenu(false); });
 
-// Animacje przy scrollu
 const elementy = document.querySelectorAll(
-    '.stat, .services > *, .pricing-title, .price-box-wrapper, .transport, .pricing .button-main, ' +
+    '.services > .overline-mobile, .services > .h1-mobile, .services-cards .card, .services > .button-main, ' +
+    '.pricing-title, .price-box-wrapper, .transport, .pricing .button-main, ' +
     '.projects-title, .project-card, .how-title, .step, .faq-title, .faq-item, ' +
     '.about > *, .contact-title, .button-dark, .contact-row, .footer-brand, .footer-list'
 );
