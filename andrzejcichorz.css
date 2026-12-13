@@ -135,6 +135,11 @@ body {
     align-items: flex-start;
 }
 
+a {
+    color: var(--color-bright-background);
+    text-decoration: none;
+}
+
 /* ==========================================================================
     HERO
    ========================================================================== */
@@ -401,7 +406,6 @@ body {
 .projects-title {
     display: flex;
     flex-direction: column;
-    gap: 16px;
 }
 
 .projects .h1-mobile {
@@ -430,7 +434,7 @@ body {
 }
 
 .project-card-text {
-    padding: 8px;
+    padding: 16px 8px;
     display: flex;
     flex-direction: column;
     gap: 4px;
@@ -664,6 +668,10 @@ body {
     gap: 4px;
 }
 
+.contact-row a {
+    color: var(--color-main-text);
+}
+
 .contact-row .h3-mobile {
     color: var(--color-second-color);
 }
@@ -785,6 +793,22 @@ body.menu-open { overflow: hidden; }
 .menu-list li { padding: 20px 0; }
 .menu-list li:not(:last-child) { border-bottom: 2px dashed var(--color-second-color); }
 .menu-list a { color: var(--color-second-color); text-decoration: none; display: block; }
+
+
+/* ==========================================================================
+    LEGAL
+   ========================================================================== */
+
+.legal {
+    width: 100%;
+    max-width: 760px;                            /* waska kolumna do czytania */
+    margin: 0 auto;                              /* auto z obu stron = na srodku */
+    padding: 48px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+.legal a { color: var(--color-second-color); }
 
 /* ==========================================================================
     ANIMQCJE
